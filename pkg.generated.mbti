@@ -1,0 +1,140 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "shenxin5445/prize-radar"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn apply_filter(Array[ScoredCompetition], Filter) -> Array[ScoredCompetition]
+
+pub fn date_from_days(Int32) -> Date
+
+pub fn days_between(Date, Date) -> Int32
+
+pub fn default_filter() -> Filter
+
+pub fn default_profile() -> Profile
+
+pub fn escape_ical_text(String) -> String
+
+pub fn escape_markdown_cell(String) -> String
+
+pub fn fold_ical_line(String, Int32) -> String
+
+pub fn format_cny(Double) -> String
+
+pub fn format_factor(Double) -> String
+
+pub fn format_one_decimal(Double) -> String
+
+pub fn format_percent(Double) -> String
+
+pub fn markdown_report(Array[ScoredCompetition], Date) -> String
+
+pub fn parse_competitions(String) -> Result[Array[Competition], String]
+
+pub fn parse_date(String) -> Result[Date, String]
+
+pub fn rank(Array[ScoredCompetition]) -> Array[ScoredCompetition]
+
+pub fn recommend(Array[Competition], Date, Profile, Filter) -> Array[ScoredCompetition]
+
+pub fn sample_competitions() -> Result[Array[Competition], String]
+
+pub fn sample_json() -> String
+
+pub fn score_all(Array[Competition], Date, Profile) -> Array[ScoredCompetition]
+
+pub fn score_competition(Competition, Date, Profile) -> ScoreBreakdown
+
+pub fn sort_by_deadline(Array[ScoredCompetition]) -> Array[ScoredCompetition]
+
+pub fn to_icalendar(Array[ScoredCompetition], String) -> String
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) enum AiPolicy {
+  Allowed
+  Disclose
+  Forbidden
+  Unknown
+}
+
+#derive(@debug.Debug)
+pub(all) struct Competition {
+  name : String
+  organizer : String
+  url : String
+  deadline : String
+  prize_cny : Double
+  guaranteed_cny : Double
+  win_probability : Double
+  effort_hours : Double
+  entry_fee_cny : Double
+  eligibility : Eligibility
+  ai_policy : AiPolicy
+  team_size_max : Int32
+  tags : Array[String]
+  notes : String
+  source : String
+  data_date : String
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Date {
+  year : Int32
+  month : Int32
+  day : Int32
+}
+pub fn Date::add_days(Self, Int32) -> Self
+pub fn Date::to_days(Self) -> Int32
+pub fn Date::to_ical_date(Self) -> String
+pub fn Date::to_string(Self) -> String
+
+#derive(Eq, @debug.Debug)
+pub(all) enum Eligibility {
+  Open
+  StudentOnly
+  InviteOnly
+  Restricted
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Filter {
+  min_score : Double
+  include_expired : Bool
+  tag : String
+  max_effort_hours : Double
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Profile {
+  is_student : Bool
+  ai_assisted : Bool
+}
+
+#derive(@debug.Debug)
+pub(all) struct ScoreBreakdown {
+  expected_net_cny : Double
+  ev_per_hour : Double
+  days_left : Int32
+  required_hours_per_day : Double
+  time_factor : Double
+  eligibility_factor : Double
+  ai_factor : Double
+  score : Double
+  verdict : String
+}
+
+#derive(@debug.Debug)
+pub(all) struct ScoredCompetition {
+  competition : Competition
+  breakdown : ScoreBreakdown
+}
+
+// Type aliases
+
+// Traits
