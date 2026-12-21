@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "shenxin5445/prize-radar"
+package "senxin5445/prize-radar"
 
 import {
   "moonbitlang/core/debug",

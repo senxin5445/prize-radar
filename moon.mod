@@ -1,4 +1,4 @@
-name = "shenxin5445/prize-radar"
+name = "senxin5445/prize-radar"
 
 version = "0.1.0"
 

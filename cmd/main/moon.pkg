@@ -1,5 +1,5 @@
 import {
-  "shenxin5445/prize-radar" @lib,
+  "senxin5445/prize-radar" @lib,
   "moonbitlang/core/env",
 }
 
