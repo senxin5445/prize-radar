@@ -1,0 +1,6 @@
+import {
+  "shenxin5445/prize-radar" @lib,
+  "moonbitlang/core/env",
+}
+
+pkgtype(kind: "executable")
